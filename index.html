@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Mohammad Alamari | Graphic Design Portfolio</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #fefcf5;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: white;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #f1e5d6;
+    }
+
+    .logo h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .logo p {
+      font-size: 0.7rem;
+      color: #78716c;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #44403c;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #b45309;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3rem 5%;
+      gap: 2rem;
+      background: #fffaf5;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+    }
+
+    .hero-content h1 span {
+      color: #b45309;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #b45309;
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      margin-top: 1rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      border-right: 5px solid #b45309;
+      padding-right: 1rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .gallery-item {
+      position: relative;
+      background: white;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #f1e5d6;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -8px rgba(0,0,0,0.15);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: 0.4s;
+    }
+
+    .zoom-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 65px;
+      height: 65px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 28px;
+      transition: 0.3s;
+      z-index: 10;
+      opacity: 0; /* مخفي افتراضياً */
+    }
+
+    .gallery-item:hover .zoom-icon {
+      opacity: 1; /* يظهر عند المرور */
+    }
+
+    .zoom-icon:hover {
+      background: rgba(180,83,9, 0.9);
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    .gallery-info {
+      padding: 1.2rem;
+      z-index: 1;
+    }
+
+    .gallery-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      margin-top: 0.6rem;
+    }
+
+    /* Skills & Services */
+    .skills-grid, .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .skill-card, .service-card {
+      background: white;
+      padding: 1.3rem;
+      border-radius: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      border: 1px solid #f1e5d6;
+    }
+
+    .skill-card i, .service-card i {
+      font-size: 2rem;
+      color: #b45309;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact {
+      background: #2d2a24;
+      color: white;
+      text-align: center;
+      padding: 3rem 5%;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      background: #1c1917;
+      color: #a8a29e;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #fff;
+      font-size: 45px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 750px) {
+      .navbar { flex-direction: column; gap: 0.8rem; }
+      .hero h1 { font-size: 2rem; }
+      .zoom-icon { opacity: 1; width: 50px; height: 50px; font-size: 20px; } /* يظهر دائماً على الجوال */
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo">
+    <h2>Mohammad Alamari</h2>
+    <p>Graphic Designer | Visual Artist</p>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">الرئيسية</a></li>
+    <li><a href="#skills">المهارات</a></li>
+    <li><a href="#gallery">المعرض</a></li>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</div>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>أنا <span>محمد العماري</span><br>مصمم جرافيك</h1>
+    <p>أحوّل الأفكار إلى صور تحكي قصتك. تصاميم هوية، إنفوجرافيك، وإعلانات بصرية.</p>
+    <a href="#gallery" class="btn"><i class="fas fa-images"></i> استعرض أعمالي</a>
+  </div>
+  <div class="hero-content" style="text-align: center;">
+    <i class="fas fa-pen-fancy" style="font-size: 6rem; color:#b45309;"></i>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" style="padding: 3rem 5%;">
+  <h2 class="section-title">مهاراتي</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><i class="fab fa-adobe"></i><h3>Photoshop</h3></div>
+    <div class="skill-card"><i class="fas fa-pen-fancy"></i><h3>Illustrator</h3></div>
+    <div class="skill-card"><i class="fas fa-dice-d6"></i><h3>InDesign</h3></div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" style="padding: 3rem 5%; background: #fffaf5;">
+  <h2 class="section-title">معرض الأعمال</h2>
+  <div class="gallery">
+    
+    <!-- عنصر 1 -->
+    <div class="gallery-item">
+      <img class="gallery-img" src="images/rose.png" alt="تصميم هوية بصرية" onerror="this.src='https://placehold.co/600x400/f1e5d6/b45309?text=Rose+Branding'">
+      <div class="zoom-icon" onclick="openImage(this)">🔍</div>
+      <div class="gallery-info">
+        <h3>هوية بصرية – متجر روز</h3>
+        <p>شعار وبطاقات وألوان</p>
+        <span class="tag">Branding</span>
+      </div>
+    </div>
+
+    <!-- عنصر 2 -->
+    <div class="gallery-item">
+      <img class="gallery-img" src="images/logo num1.jpg" alt="إنفوجرافيك" onerror="this.src='https://placehold.co/600x400/f1e5d6/b45309?text=Infographic'">
+      <div class="zoom-icon" onclick="openImage(this)">🔍</div>
+      <div class="gallery-info">
+        <h3>إنفوجرافيك إحصاءات 2025</h3>
+        <p>تصميم معلومات معقدة ببساطة</p>
+        <span class="tag">Infographic</span>
+      </div>
+    </div>
+
+    <!-- عنصر 3 -->
+    <div class="gallery-item">
+      <img class="gallery-img" src="images/juse.png" alt="تصميم واجهة" onerror="this.src='https://placehold.co/600x400/f1e5d6/b45309?text=UI+Design'">
+      <div class="zoom-icon" onclick="openImage(this)">🔍</div>
+      <div class="gallery-info">
+        <h3>تصميم إعلاني لمتجر عصير</h3>
+        <p>تصميم لوحة إعلانية باستخدام Photoshop</p>
+        <span class="tag">UI/UX</span>
+      </div>
+    </div>
+
+    <!-- عنصر 4 -->
+    <div class="gallery-item">
+      <img class="gallery-img" src="images/logo num 2.jpg" alt="غلاف مجلة" onerror="this.src='https://placehold.co/600x400/f1e5d6/b45309?text=Editorial'">
+      <div class="zoom-icon" onclick="openImage(this)">🔍</div>
+      <div class="gallery-info">
+        <h3>شعار</h3>
+        <p>عدد خاص بالفن الرقمي</p>
+        <span class="tag">logo</span>
+      </div>
+    </div>
+
+    <!-- عنصر 5 -->
+    <div class="gallery-item">
+      <img class="gallery-img" src="images/Broshor.jpg" alt="بروشور" onerror="this.src='https://placehold.co/600x400/f1e5d6/b45309?text=Brochure'">
+      <div class="zoom-icon" onclick="openImage(this)">🔍</div>
+      <div class="gallery-info">
+        <h3>بروشور إعلاني</h3>
+        <p>طباعة دعائية احترافية</p>
+        <span class="tag">Print</span>
+      </div>
+    </div>
+
+    <!-- عنصر 6 -->
+    <div class="gallery-item">
+      <img class="gallery-img" src="images/social media.png" alt="سوشيال ميديا" onerror="this.src='https://placehold.co/600x400/f1e5d6/b45309?text=Social+Media'">
+      <div class="zoom-icon" onclick="openImage(this)">🔍</div>
+      <div class="gallery-info">
+        <h3>حملة سوشيال ميديا</h3>
+        <p>منشورات تفاعلية</p>
+        <span class="tag">Social Media</span>
+      </div>
+    </div>
+
+ <!-- عنصر 7 -->
+    <div class="gallery-item">
+      <img class="gallery-img" src="images/khalil.png" alt="تصميم هوية بصرية" onerror="this.src='https://placehold.co/600x400/f1e5d6/b45309?text=Rose+Branding'">
+      <div class="zoom-icon" onclick="openImage(this)">🔍</div>
+      <div class="gallery-info">
+        <h3>حفلات اعراس</h3>
+        <p>شعار وبطاقات وألوان</p>
+        <span class="tag">Wedding</span>
+      </div>
+    </div>
+
+ <!-- عنصر 8 -->
+    <div class="gallery-item">
+      <img class="gallery-img" src="images/office.jpg" alt="تصميم هوية بصرية" onerror="this.src='https://placehold.co/600x400/f1e5d6/b45309?text=Rose+Branding'">
+      <div class="zoom-icon" onclick="openImage(this)">🔍</div>
+      <div class="gallery-info">
+        <h3>Moshin Graphic</h3>
+        <p>شعار وبطاقات وألوان</p>
+        <span class="tag">Drawing</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- الخدمات -->
+<section id="services" style="padding: 3rem 5%; background: white;">
+  <h2 class="section-title">الخدمات</h2>
+  <div class="services-grid">
+    <div class="service-card"><i class="fas fa-trademark"></i><h3>هوية بصرية</h3></div>
+    <div class="service-card"><i class="fas fa-chart-simple"></i><h3>إنفوجرافيك</h3></div>
+    <div class="service-card"><i class="fas fa-print"></i><h3>مواد مطبوعة</h3></div>
+    <div class="service-card"><i class="fas fa-laptop"></i><h3>تصميم واجهات</h3></div>
+  </div>
+</section>
+
+<!-- تواصل -->
+<section id="contact" class="contact">
+  <h2 class="section-title" style="color:white; border-right-color:#f97316;">تواصل معي</h2>
+  <div class="contact-info">
+    <div><i class="fas fa-envelope"></i> 548 313 777 967+</div>
+    <div><i class="fab fa-behance"></i> alamarimohammed00@gmail.com</div>
+    <div><i class="fab fa-instagram"></i> @alamari.design</div>
+  </div>
+  <a href="#" class="btn" style="background:#f97316; margin-top:1.5rem;">راسلني <i class="fas fa-arrow-left"></i></a>
+</section>
+
+<footer>
+  © 2026 Mohammad Alamari – جميع التصاميم والصور معروضة بحقوق الملكية.
+</footer>
+
+<!-- Modal -->
+<div id="imageModal" class="modal" onclick="closeImage()">
+    <span class="close" onclick="closeImage()">&times;</span>
+    <img id="modalImg" class="modal-content">
+</div>
+
+<script>
+function openImage(element) {
+    // الحصول على العنصر الأب gallery-item
+    const galleryItem = element.closest('.gallery-item');
+    // البحث عن الصورة داخل هذا العنصر فقط
+    const img = galleryItem.querySelector('.gallery-img');
+    
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    
+    modal.style.display = "flex";
+    modalImg.src = img.src;
+}
+
+function closeImage() {
+    document.getElementById("imageModal").style.display = "none";
+}
+
+// إغلاق المودال عند الضغط على زر Esc
+document.addEventListener('keydown', function(event) {
+    if (event.key === "Escape") {
+        closeImage();
+    }
+});
+</script>
+
+</body>
+</html>
